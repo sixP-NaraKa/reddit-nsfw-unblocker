@@ -25,11 +25,12 @@ function unblock() {
      */
     document.querySelector("div[style*='blur(4px)']")?.remove();
 
-    document.getElementById("nsfw-qr-dialog")?.remove();
-    document.getElementById("blocking-modal")?.remove();
-    document.getElementById("configured-xpromo-blocking_xpromo_nsfw_blocking")?.remove();
-    document.getElementById("configured-xpromo-blocking_xpromo_nsfw_blocking_desktop")?.remove();
-    document.getElementById("configured-xpromo-blocking_xpromo_nsfw_blocking_desktop_cms")?.remove();
+    /**
+     * Remove new element(s). These have now a dynamic ID attached, so we can't go with direct access.
+     * On desktop the suffix "_desktop" is attached to this ID.
+     * We search for the generic base so it removes all elements regardless of the device type.
+     */
+    document.querySelectorAll("div[id*='configured-xpromo-blocking_xpromo_nsfw_blocking']")?.forEach(element => element?.remove());
 
     /**
      * Possibly outdated:
@@ -37,6 +38,8 @@ function unblock() {
      * As the IDs of the elements suggest, this seems to be desktop only.
      * On mobile/smaller screens these elements are not present.
      */
+    document.getElementById("nsfw-qr-dialog")?.remove();
+    document.getElementById("blocking-modal")?.remove();
     document.getElementById("nsfw-desktop-auth-blocking-modal-overlay-element")?.remove();
     document.getElementById("nsfw-desktop-auth-blocking-modal-dialog")?.remove();
     document.getElementById("nsfw-desktop-auth-blocking-modal")?.remove();
@@ -63,6 +66,6 @@ function unblock() {
      * This can be replicated by using the browsers devtools and emulating a mobile device.
      */
     if (document.documentElement.getAttribute("device") === "mobile") {
-        document.getElementById("configured-xpromo-unrated_block")?.remove();
+        document.querySelector("div[id*='configured-xpromo-unrated_block']")?.remove();
     }
 }
