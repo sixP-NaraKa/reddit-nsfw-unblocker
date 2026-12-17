@@ -30,7 +30,7 @@ function unblock() {
      * On desktop the suffix "_desktop" is attached to this ID.
      * We search for the generic base so it removes all elements regardless of the device type.
      */
-    document.querySelectorAll("div[id*='configured-xpromo-blocking_xpromo_nsfw_blocking']")?.forEach(element => element?.remove());
+    document.querySelectorAll("div[id*='configured-xpromo']")?.forEach(element => element?.remove());
 
     /**
      * Possibly outdated:
